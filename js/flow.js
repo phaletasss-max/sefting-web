@@ -167,7 +167,7 @@
     $('#sPartSw').innerHTML = `<span style="background:${p.c[0]}"></span><span style="background:${p.c[1]}"></span>`;
     el().tops.forEach((t, i) => t.style.opacity = i === S.veh ? 1 : 0);
     const msg = `Hola SEFTING, quiero cotizar un servicio.\n• Vehículo: ${v.name} (${v.sub})\n• Servicio: ${s.name} — ${s.sub}\n• Repuestos: ${p.name} (${p.sub})`;
-    $('#wa').href = `https://wa.me/${S.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    $('#wa').href = $('#wa2').href = `https://wa.me/${S.WHATSAPP}?text=${encodeURIComponent(msg)}`;
     S.layoutSummary();
   }
   async function toQuote() {
@@ -183,6 +183,7 @@
   }
   async function fromQuote(to) {
     const e = el(), sm = L().sum, mov = [e.world, e.ticker, e.hint, e.intro, e.svcCards, e.interior, e.partCards];
+    if (to === 2) S.renderShots();
     setDark(to); slidePill(to);
     mov.forEach(m => m.style.translate = `${sm.slide}px 0`);
     tween(1.8, v => mov.forEach(m => m.style.translate = `${sm.slide * (1 - v)}px 0`), E.outCubic);

@@ -3,34 +3,34 @@
    hubs: [trasera, delantera]  R: radio de llanta. */
 (function () {
   const VEH = [
-    { key: 'auto', name: 'Auto', sub: 'Sedán · Hatchback', paint: '#a3191c', paint2: '#5a0c0e', stage: '#170708',
+    { key: 'auto', mirror: [690, 204], name: 'Auto', sub: 'Sedán · Hatchback', paint: '#a3191c', paint2: '#5a0c0e', stage: '#170708',
       hubs: [[232, 298], [760, 298]], R: 62,
       body: 'M80,310 C76,262 86,232 120,222 L215,206 C265,170 320,140 395,128 L560,124 C625,128 670,160 720,196 L860,214 C905,222 930,240 935,268 L938,310 L836,310 A76,76 0 0 0 684,310 L308,310 A76,76 0 0 0 156,310 Z',
       glass: 'M236,204 C282,168 332,146 402,138 L552,135 C602,139 640,162 680,198 Z',
       pillar: 'M470,136 L476,202', doors: 'M476,202 L476,300 M650,210 L660,300', belt: 'M120,224 L880,216',
       head: 'M905,226 L934,252', tail: 'M84,240 L118,226' },
-    { key: 'suv', name: 'SUV', sub: '4x2 · 4x4', paint: '#3c3d42', paint2: '#141518', stage: '#0f1013',
+    { key: 'suv', mirror: [686, 188], name: 'SUV', sub: '4x2 · 4x4', paint: '#3c3d42', paint2: '#141518', stage: '#0f1013',
       hubs: [[232, 290], [772, 290]], R: 70,
-      body: 'M72,310 L70,190 C70,150 92,128 130,122 L590,112 C640,114 680,150 722,192 L880,210 C915,216 935,238 938,268 L940,310 L852,310 A82,82 0 0 0 692,310 L312,310 A82,82 0 0 0 152,310 Z',
-      glass: 'M150,192 L162,142 L582,132 C620,136 652,162 678,194 Z',
-      pillar: 'M330,138 L332,194 M500,134 L502,194', doors: 'M502,194 L502,296 M680,200 L684,296', belt: 'M96,196 L890,212',
+      body: 'M80,310 L76,168 C76,120 94,98 132,96 L582,92 C632,94 670,130 714,182 L878,206 C915,214 936,238 938,266 L940,310 L852,310 A82,82 0 0 0 692,310 L312,310 A82,82 0 0 0 152,310 Z',
+      glass: 'M142,180 L152,114 L574,108 C614,112 646,142 670,182 Z',
+      pillar: 'M330,111 L332,180 M500,109 L502,180', doors: 'M502,180 L502,296 M682,192 L686,296', belt: 'M98,188 L890,208', rails: 'M170,90 L540,86',
       head: 'M905,222 L936,250', tail: 'M74,200 L74,240' },
-    { key: 'pickup', name: 'Camioneta', sub: 'Pick-up · Doble cabina', paint: '#d8d1c6', paint2: '#8d857a', stage: '#24201b',
+    { key: 'pickup', mirror: [684, 196], name: 'Camioneta', sub: 'Pick-up · Doble cabina', paint: '#d8d1c6', paint2: '#8d857a', stage: '#24201b',
       hubs: [[226, 290], [776, 290]], R: 70,
       body: 'M60,310 L60,198 L424,198 L432,130 C434,118 442,112 454,112 L604,112 C640,114 668,150 704,192 L880,212 C915,218 935,240 938,268 L940,310 L856,310 A82,82 0 0 0 696,310 L306,310 A82,82 0 0 0 146,310 Z',
       glass: 'M452,192 L460,128 L598,126 C628,130 652,160 674,192 Z',
       pillar: 'M560,127 L562,192', doors: 'M562,192 L562,296 M690,200 L692,296 M432,198 L432,300', belt: 'M60,212 L424,212',
       head: 'M905,224 L936,252', tail: 'M62,214 L62,250' },
-    { key: 'van', name: 'Van', sub: 'Minivan · Combi', paint: '#9aa0a6', paint2: '#4a4f55', stage: '#13161a',
+    { key: 'van', mirror: [702, 180], name: 'Van', sub: 'Minivan · Combi', paint: '#9aa0a6', paint2: '#4a4f55', stage: '#13161a',
       hubs: [[210, 298], [792, 298]], R: 62,
       body: 'M60,310 L60,120 C60,95 80,82 110,82 L690,82 C740,84 770,120 800,170 L880,200 C915,208 935,235 938,265 L940,310 L868,310 A76,76 0 0 0 716,310 L286,310 A76,76 0 0 0 134,310 Z',
       glass: 'M120,104 L640,104 L640,168 L120,168 Z M702,100 C736,110 760,140 784,176 L702,176 Z',
       pillar: 'M250,104 L250,168 M390,104 L390,168 M520,104 L520,168', doors: 'M660,96 L660,300 M440,176 L440,300', belt: 'M60,184 L800,184',
       head: 'M906,212 L936,246', tail: 'M62,180 L62,236' },
-    { key: 'truck', name: 'Camión', sub: 'Liviano · Carga', paint: '#d2561f', paint2: '#6e2408', stage: '#1b0c06',
+    { key: 'truck', mirror: [908, 176], name: 'Camión', sub: 'Liviano · Carga', paint: '#d2561f', paint2: '#6e2408', stage: '#1b0c06',
       hubs: [[250, 288], [800, 288]], R: 72,
       body: 'M610,310 L610,92 C610,80 620,72 634,72 L840,72 C880,72 905,110 920,160 L945,250 L945,310 L884,310 A84,84 0 0 0 716,310 Z',
-      box: 'M40,52 L596,52 L596,286 L40,286 Z',
+      box: 'M40,80 L596,80 L596,286 L40,286 Z',
       glass: 'M760,92 L845,92 C870,95 888,130 900,172 L760,172 Z',
       pillar: '', doors: 'M750,84 L750,300', belt: 'M40,286 L620,286',
       head: 'M920,232 L944,256', tail: 'M42,250 L42,284' },
@@ -76,16 +76,19 @@
       </defs>
       <ellipse cx="505" cy="362" rx="470" ry="16" fill="url(#sh${id})"/>
       ${v.box ? `<path d="${v.box}" fill="url(#b${id})" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
-        <path d="M60,70 L576,70 M60,268 L576,268" stroke="rgba(0,0,0,.25)" stroke-width="3"/>
+        <path d="M60,98 L576,98 M60,268 L576,268" stroke="rgba(0,0,0,.25)" stroke-width="3"/>
         <path d="M40,286 L640,286 L640,304 L40,304 Z" fill="#141416"/>` : ''}
       <path d="${v.body}" fill="url(#b${id})" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
       <path d="${v.body}" fill="url(#hl${id})"/>
       <path d="${v.glass}" fill="url(#g${id})"/>
+      ${v.rails ? `<path d="${v.rails}" stroke="#1d1e21" stroke-width="6" stroke-linecap="round"/>` : ''}
       <path d="${v.pillar}" stroke="${v.paint2}" stroke-width="10"/>
       <path d="${v.doors}" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
       <path d="${v.belt}" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
       <path d="${v.head}" stroke="#ffd9a6" stroke-width="7" stroke-linecap="round"/>
       <path d="${v.tail}" stroke="#ff2a1a" stroke-width="7" stroke-linecap="round"/>
+      ${[[xr, yr], [xf, yf]].map(([x, y]) => { const a = v.R + 13; return `<path d="M${x - a},${y + 12} A${a},${a} 0 0 1 ${x + a},${y + 12}" stroke="rgba(0,0,0,.55)" stroke-width="9" fill="none"/>`; }).join('')}
+      <path d="M${v.mirror[0]},${v.mirror[1]} l20,-5 l5,13 l-23,3 Z" fill="${v.paint2}" stroke="rgba(255,255,255,.12)"/>
       ${wheel(xr, yr, v.R, id)}${wheel(xf, yf, v.R, id)}
     </svg>`;
   }

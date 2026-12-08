@@ -64,7 +64,7 @@ svg{display:block}
 .wc:hover{filter:brightness(.9)}
 .wc .t{font-size:17px}
 .wc .t i{font-style:normal;font-weight:300;color:var(--muted);margin-right:8px;transition:color .4s}
-.wc .s{font-size:13px;font-weight:300;color:var(--muted);margin:6px 0 0 30px;transition:color .4s}
+.wc .s{display:block;font-size:13px;font-weight:300;color:var(--muted);margin:6px 0 0 30px;transition:color .4s}
 .wc .th{width:64px;height:64px;flex:none;color:#bdb3b1}
 .wc .th svg{width:100%;height:100%}
 .wc.sel{background:var(--light);color:var(--ltext)}
@@ -183,3 +183,24 @@ svg{display:block}
 #intro h1{font-size:40px;font-weight:300;line-height:1.12;letter-spacing:-.015em}
 @media (max-width:1100px){#intro h1{font-size:34px}}
 @media (max-width:600px){#intro .kick{font-size:10px;margin-bottom:10px}#intro h1{font-size:25px}}
+
+#sumHead{position:absolute;left:52px;top:150px}
+#sumHead .kick{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+#sumHead h2{font-size:36px;font-weight:300;line-height:1.12;letter-spacing:-.015em;color:var(--ltext)}
+@media (max-width:1100px){#sumHead{display:none}}
+
+/* resumen en móvil: una columna, sin desbordes */
+#specs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:600px){#specs{grid-template-columns:minmax(0,1fr)}.spec.wide{grid-column:auto}.spec{min-height:0}.spec label{margin-bottom:10px}}
+/* teléfono en horizontal: tarjetas compactas */
+@media (max-width:1100px) and (max-height:500px){
+  #svcCards{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .wc{padding:10px 8px;gap:0}.wc .th,.wc .s{display:none}.wc .t{font-size:12px}
+  .mc{width:150px;height:84px;padding:10px 12px}.mc .t{font-size:11px}.mc .strip{height:14px}
+  #hint{display:none}
+  .shot .callouts{display:none}.shot .cap{top:120px}.shot .draw{width:min(40vw,40vh)}
+}
+
+.spec.cta{display:none;flex-direction:row;align-items:center;justify-content:center;gap:10px;background:var(--accent);border-color:var(--accent);color:#fff;font-size:15px;font-weight:500;min-height:0;padding:18px}
+.spec.cta svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4}
+@media (max-width:1100px){.spec.cta{display:flex}}

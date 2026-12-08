@@ -33,6 +33,7 @@
   /* ---------- teclas ---------- */
   addEventListener('keydown', e => {
     const k = e.key;
+    if ((k === ' ' || k === 'Enter') && e.target.closest?.('button,a')) return;
     if (['ArrowDown', 'PageDown', ' '].includes(k)) { if (S.step < 3) { e.preventDefault(); optStep(1); } }
     else if (['ArrowUp', 'PageUp'].includes(k)) { if (S.step < 3) { e.preventDefault(); optStep(-1); } }
     else if (k === 'ArrowRight' && S.step === 0) optStep(1);

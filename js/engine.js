@@ -1,6 +1,6 @@
 /* SEFTING — motor de animación: tweens con requestAnimationFrame + performance.now(), curvas y tablas. */
 (function () {
-  const SLOW = +(new URLSearchParams(location.hash.slice(1)).get('lento')) || 1;
+  const SLOW = +(new URLSearchParams(location.hash.slice(1)).get('lento')) || (matchMedia('(prefers-reduced-motion: reduce)').matches ? .35 : 1);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const E = {

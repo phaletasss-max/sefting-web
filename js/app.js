@@ -33,7 +33,7 @@
     el.tks = [...el.track.children];
 
     el.svcCards.innerHTML = SVC.map((s, i) =>
-      `<button class="wc" data-i="${i}"><span><span class="t"><i>0${i + 1}</i>${s.name}</span><span class="s" style="display:block">${s.sub}</span></span><span class="th">${icon(i, 2)}</span></button>`).join('');
+      `<button class="wc" data-i="${i}"><span><span class="t"><i>0${i + 1}</i>${s.name}</span><span class="s">${s.sub}</span></span><span class="th">${icon(i, 2)}</span></button>`).join('');
     el.wcs = [...el.svcCards.children];
 
     el.partCards.innerHTML = PART.map((p, i) =>
@@ -87,23 +87,27 @@
     const vw = L.vw = innerWidth, vh = L.vh = innerHeight;
     const mob = L.mob = vw <= 600, tab = L.tab = vw <= 1100;
     const hdr = L.hdr = $('.hdr.dark').getBoundingClientRect().bottom;
-    const avail = (mob ? .36 : tab ? .34 : .42) * vh;
+    const short = L.short = tab && vh < 500; /* teléfono en horizontal */
+    const avail = (short ? .24 : mob ? .36 : tab ? .34 : .42) * vh;
     const carW = Math.min((mob ? .94 : tab ? .8 : .55) * vw, avail * 880 / 310);
     const k = L.k = carW / 880;
-    const cy = L.cy = mob ? hdr + .38 * (vh - hdr) : tab ? hdr + .43 * (vh - hdr) : .46 * vh;
+    Object.assign(el.intro.style, { top: hdr + (mob ? 22 : tab ? 34 : 50) + 'px', left: (mob ? 16 : tab ? 28 : 52) + 'px' });
+    el.intro.style.display = vh >= 600 ? '' : 'none'; /* en pantallas bajas (móvil horizontal) no hay sitio para el titular */
+    const introB = vh >= 600 ? el.intro.offsetTop + el.intro.offsetHeight : 0;
+    const cy0 = short ? hdr + .3 * (vh - hdr) : mob ? hdr + .38 * (vh - hdr) : tab ? hdr + .43 * (vh - hdr) : .46 * vh;
+    const cy = L.cy = Math.max(cy0, introB + 24 + 142 * k);
     L.left = vw / 2 - 505 * k; L.top = cy - 210 * k;
     $$('.carbox').forEach(b => Object.assign(b.style, { left: L.left + 'px', top: L.top + 'px', width: 1000 * k + 'px', height: 400 * k + 'px' }));
     Object.assign(el.focus.style, { left: L.left + 'px', top: L.top + 'px', width: 1000 * k + 'px', height: 400 * k + 'px' });
     L.oy = L.top + 360 * k;
 
     /* ticker */
-    let tt = mob ? L.oy + 60 : tab ? L.oy + 70 : vh * .57 + Math.max(0, L.oy - .57 * vh) + 40;
-    tt = Math.min(tt, vh - (mob ? 110 : 130));
+    let tt = short ? L.oy + 14 : mob ? L.oy + 60 : tab ? L.oy + 70 : vh * .57 + Math.max(0, L.oy - .57 * vh) + 40;
+    tt = Math.min(tt, vh - (short ? 92 : mob ? 110 : 130));
     el.ticker.style.top = tt + 'px';
     L.spacing = mob ? 130 : 242;
     el.tks.forEach((t, i) => t.style.left = i * L.spacing + 'px');
     el.hint.style.top = Math.min(tt + 112, vh - 22) + 'px';
-    Object.assign(el.intro.style, { top: hdr + (mob ? 22 : tab ? 34 : 50) + 'px', left: (mob ? 16 : tab ? 28 : 52) + 'px' });
 
     /* tarjetas de servicio */
     const cs = el.svcCards.style;
