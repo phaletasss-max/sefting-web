@@ -4,7 +4,8 @@
      cot:toggle (id)    ·  cot:ready3d            ←  desde el 3D            */
 (function () {
   const C = window.SEFTING, $ = s => document.querySelector(s);
-  const form = $('#cotForm'), sel = new Set();
+  const form = $('#cotForm'), sel = new Set(), opts = {};
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const svcById = Object.fromEntries(C.servicios.map(s => [s.id, s]));
 
   /* opciones */
@@ -18,9 +19,22 @@
     document.querySelectorAll('#chips input').forEach(i => i.checked = sel.has(i.value));
     $('#svcCount').textContent = sel.size ? `· ${sel.size} elegido${sel.size > 1 ? 's' : ''}` : '';
     if (sel.size) $('#chips').querySelectorAll('.chip').forEach(c => c.classList.remove('bad'));
+    renderSub();
     emit('cot:sel', { ids: [...sel], last: last || null });
     $('#result').hidden = true;
   }
+  /* preguntas extra de algunos servicios (tipo de aceite, lugar de recojo) */
+  function renderSub() {
+    $('#subopts').innerHTML = C.servicios.filter(s => s.opcion && sel.has(s.id)).map(s => {
+      const o = s.opcion;
+      if (o.tipo === 'texto') return `<label class="f sub">${o.pregunta}<input data-sub="${s.id}" value="${esc(opts[s.id] || '')}" placeholder="${o.placeholder || ''}"></label>`;
+      return `<div class="sub"><span>${s.nombre}: ${o.pregunta.toLowerCase()}</span><div class="seg">${o.valores.map(v =>
+        `<label><input type="radio" name="sub-${s.id}" data-sub="${s.id}" value="${v}"${opts[s.id] === v ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div></div>`;
+    }).join('');
+  }
+  $('#subopts').addEventListener('input', e => { const id = e.target.dataset.sub; if (id) { opts[id] = e.target.value.trim(); $('#result').hidden = true; } });
+  $('#subopts').addEventListener('change', e => { const id = e.target.dataset.sub; if (id) opts[id] = e.target.value.trim(); });
+
   function toggle(id, force) {
     if (!svcById[id]) return;
     const on = force ?? !sel.has(id);
@@ -55,7 +69,7 @@
     const km = v('#fKm') ? Number(v('#fKm')).toLocaleString('es-PE') + ' km' : '';
     const L = ['Hola SEFTING, quiero cotizar un servicio.', '', `Placa: ${placa.value}`];
     if (auto || km) L.push(`Auto: ${[auto, km].filter(Boolean).join(' · ')}`);
-    L.push('', 'Servicios:', ...C.servicios.filter(s => sel.has(s.id)).map(s => `• ${s.nombre}`));
+    L.push('', 'Servicios:', ...C.servicios.filter(s => sel.has(s.id)).map(s => `• ${s.nombre}${s.opcion && opts[s.id] ? ` (${s.opcion.etiqueta}: ${opts[s.id]})` : ''}`));
     if (v('#fNota')) L.push('', `Lo que noto: ${v('#fNota')}`);
     if (v('#fNombre')) L.push('', `Mi nombre: ${v('#fNombre')}`);
     return L.join('\n');

@@ -176,12 +176,14 @@ document.fonts.load('700 150px "Barlow Condensed"').then(drawPlate, drawPlate); 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const HS = {
   mantenimiento: { p: V(...P(830, 210), 0.3), n: V(0.25, 1, 0.3) },
-  motor: { p: V(...P(750, 204), -0.32), n: V(0.25, 1, -0.3) },
+  afinamiento: { p: V(...P(750, 204), -0.32), n: V(0.25, 1, -0.3) },
   frenos: { p: V(HUBS[1][0], HUBS[1][1], W / 2 + 0.02), n: V(0, 0, 1) },
   suspension: { p: V(HUBS[0][0], P(0, 236)[1], W / 2 - 0.02), n: V(0, 0.3, 1) },
-  electrico: { p: V(...P(922, 236), 0.56), n: V(1, 0.1, 0.4) },
-  estructuras: { p: V(...P(480, 122), 0), n: V(0, 1, 0) },
-  diagnostico: { p: V(...P(640, 168), 0), n: V(1, 0.9, 0) },
+  direccion: { p: V(...P(612, 176), 0.34), n: V(1, 0.75, 0.25) },
+  embrague: { p: V(...P(620, 290), W / 2 + 0.01), n: V(0, -0.1, 1) },
+  glp: { p: V(...P(165, 214), 0), n: V(-0.4, 1, 0) },
+  grua: { p: V(P(938, 0)[0] + 0.02, P(0, 300)[1], -0.48), n: V(1, 0, -0.25) },
+  diagnostico: { p: V(...P(480, 122), 0), n: V(0, 1, 0) },
 };
 const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'), g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,70,50,1)'); g.addColorStop(.35, 'rgba(255,40,30,.45)'); g.addColorStop(1, 'rgba(255,40,30,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); })();
 const svcs = C.servicios.filter(s => HS[s.id]);

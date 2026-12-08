@@ -90,14 +90,14 @@ h3{font-size:24px}
 .checks b{color:var(--ink);font-size:18px}
 
 /* ---------- tarjetas ---------- */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.1)}
 .card-pic{aspect-ratio:16/10;overflow:hidden}
 .card-pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .card-pic img{transform:scale(1.05)}
-.card-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1;border-top:3px solid var(--red)}
-.card-body h3{margin-bottom:10px;text-transform:uppercase}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1;border-top:3px solid var(--red)}
+.card-body h3{margin-bottom:10px;text-transform:uppercase;font-size:22px}
 .card-body p{font-size:16px;flex:1;margin-bottom:18px}
 .card-link{font-weight:600;color:var(--red);display:inline-flex;align-items:center;gap:8px}
 .card-link:hover .i{transform:translateX(4px)}
@@ -214,7 +214,7 @@ h3{font-size:24px}
   .strip-in>div:nth-child(3){border-left:0;padding-left:0}
   .two{grid-template-columns:1fr;gap:56px}
   .about-pic{max-width:520px}
-  .cards{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
   .cot{grid-template-columns:1fr}
   .viewer{position:relative;top:0}
   .steps{grid-template-columns:1fr 1fr}
@@ -257,3 +257,15 @@ h3{font-size:24px}
 }
 .wa-float.off{opacity:0;transform:scale(.6);pointer-events:none}
 .wa-float{transition:transform .2s,opacity .25s}
+
+/* sub-opciones del cotizador (tipo de aceite, lugar de recojo) */
+.subopts{display:grid;gap:12px;margin-top:14px}
+.subopts:empty{display:none}
+.sub{background:#fff;border:1.5px solid var(--line);border-left:3px solid var(--red);border-radius:var(--r);padding:12px 14px;font-size:14px;font-weight:600;color:var(--ink);margin:0}
+.sub>span{display:block;margin-bottom:8px}
+.sub input:not([type=radio]){height:42px;width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{cursor:pointer}
+.seg input{display:none}
+.seg span{display:inline-block;padding:6px 12px;border-radius:30px;border:1.5px solid var(--line);font-weight:600;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.seg input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
