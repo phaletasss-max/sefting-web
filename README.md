@@ -1,6 +1,6 @@
 # sefting-web
 
-Web de **SEFTING E.I.R.L.**, taller automotriz en El Tambo, Huancayo: página clásica de servicios con un **cotizador 3D**. El cliente pone la placa y los datos de su auto, marca los servicios sobre el modelo 3D y obtiene el link de WhatsApp con el mensaje listo.
+Web de **SEFTING E.I.R.L.**, taller automotriz en El Tambo, Huancayo: página clásica de servicios con un **cotizador 3D**. El cliente pone la placa y los datos de su auto, el 3D cambia al tipo de auto (sedán, hatchback, SUV, pick-up o van) y al color que elige, marca los servicios sobre el modelo y obtiene el link de WhatsApp con el mensaje listo **y una imagen de su cotización** para adjuntar en el chat.
 
 Sitio estático (HTML + CSS + JS, sin build). En Vercel: Framework Preset **Other**, sin comando de build, directorio raíz `/`.
 
@@ -14,11 +14,19 @@ Inicio · Nosotros · Servicios · Repuestos · **Cotiza en 3D** · Cómo funcio
 |---|---|
 | `index.html` | toda la página |
 | `css/site.css` | estilos; tablet ≤1024 px, móvil ≤640 px |
-| `js/config.js` | **datos editables**: WhatsApp, teléfono, horario, correo, servicios, marcas |
+| `js/config.js` | **datos editables**: WhatsApp, teléfono, horario, correo, dirección, servicios, tipos de auto, colores, modelos por marca, marcas |
 | `js/site.js` | menú, cabecera, tarjetas de servicio, datos de contacto, animaciones |
-| `js/cotiza.js` | formulario del cotizador y mensaje de WhatsApp (funciona aunque el 3D no cargue) |
-| `js/car3d.js` | auto 3D con three.js (CDN jsdelivr): placa en vivo, puntos de servicio, cámara |
+| `js/cotiza.js` | formulario del cotizador, tipo de auto según el modelo, mensaje de WhatsApp e imagen (funciona aunque el 3D no cargue) |
+| `js/car3d.js` | auto 3D con three.js (CDN jsdelivr): carrocería y color, placa en vivo, puntos de servicio, cámara, captura para la imagen |
+| `js/bodies.js` | las 5 carrocerías: perfil lateral de cada una (el 3D se extruye de ahí) |
+| `js/ficha.js` | imagen de la cotización (PNG 1080×1350): logo, auto, placa, datos y servicios |
 | `img/` | fotos (Pexels) |
+
+## Cotizador: tipo de auto, color e imagen
+
+- Al escribir el modelo, el tipo de auto se elige solo con la lista `modelos` de `js/config.js` (Hilux → pick-up, RAV4 → SUV, Civic → sedán, Swift → hatchback, H-1 → van). Si la marca está vacía, también la completa. Si el cliente toca otro tipo, se respeta su elección.
+- El 3D es **referencial del tipo de auto**, no del modelo exacto (lo dice la imagen).
+- **Enviar por WhatsApp** descarga `cotizacion-PLACA.png` y abre el chat con el mensaje; el cliente adjunta la imagen con el clip. En celulares que lo permiten aparece además **Compartir imagen** (menú de compartir del teléfono, imagen + texto).
 
 Para probar en local hace falta un servidor (los módulos no cargan desde `file://`): `npx serve` o la extensión Live Server de VS Code.
 
@@ -26,11 +34,12 @@ Para probar en local hace falta un servidor (los módulos no cargan desde `file:
 
 - [ ] **Número de WhatsApp**, en `js/config.js` → `whatsapp: '51XXXXXXXXX'`. Mientras esté vacío, WhatsApp pide elegir el contacto.
 - [ ] Teléfono, horario y correo (`js/config.js`). Si quedan vacíos, no se muestran.
-- [ ] **Dirección del taller**: hoy es el domicilio fiscal de la Consulta RUC (Av. Ricardo Palma 139, El Tambo). Si el taller está en otro lugar, cambiarla en `index.html` (topbar, ubicación, mapa, pie).
+- [ ] **Dirección del taller**: hoy es el domicilio fiscal de la Consulta RUC (Av. Ricardo Palma 139, El Tambo). Si el taller está en otro lugar, cambiarla en `index.html` (topbar, ubicación, mapa, pie) y en `js/config.js` → `direccion` (sale en la imagen de la cotización).
 - [x] Lista de servicios (del cliente, 08/12/2026): frenos, suspensión, dirección, embrague, afinamiento de motor, mantenimiento preventivo según tipo de aceite, conversión a GLP, grúa con rampa, más diagnóstico general.
 - [ ] Confirmar que «breage» del cliente es **embrague**.
 - [ ] Descripciones de cada servicio (`js/config.js`): son referenciales.
-- [ ] ¿Se agregan más servicios? (el cliente dijo «y así»). Se añaden en `js/config.js`; para que salgan en el 3D, también un punto en `HS` de `js/car3d.js`.
+- [ ] ¿Se agregan más servicios? (el cliente dijo «y así»). Se añaden en `js/config.js`; para que salgan en el 3D, también un punto en `hotspotsFor()` de `js/car3d.js`.
+- [ ] Modelos más comunes en Huancayo: completar la lista `modelos` de `js/config.js` (modelo → tipo de auto).
 - [ ] **Logo real**: el actual (hexágono con la S) es provisional, está en el `<symbol id="logo-mark">` de `index.html`.
 - [ ] **Fotos reales**: todas son de stock. Reemplazar sobre todo `img/taller.jpg` (ubicación) por la **fachada del local** y `img/nosotros.jpg` por el equipo.
 

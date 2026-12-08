@@ -126,7 +126,7 @@
     <div class="sec-head reveal">
       <p class="kicker dark">Cotiza en 3D</p>
       <h2>Arma tu cotización en un minuto</h2>
-      <p class="txt">Pon la placa de tu auto, toca sobre el modelo los servicios que necesitas y envíanos el pedido por WhatsApp.</p>
+      <p class="txt">Pon la placa y el modelo de tu auto, elige el color, toca sobre el 3D los servicios que necesitas y envíanos el pedido por WhatsApp con su imagen.</p>
     </div>
     <div class="cot">
       <div class="viewer" id="viewer">
@@ -143,9 +143,18 @@
             <label class="f">Marca<select id="fMarca" name="marca"></select></label>
           </div>
           <div class="row">
-            <label class="f">Modelo<input id="fModelo" name="modelo" placeholder="Ej. Yaris"></label>
+            <label class="f">Modelo<input id="fModelo" name="modelo" list="dlModelos" autocomplete="off" placeholder="Ej. Yaris"></label>
             <label class="f f-sm">Año<select id="fAnio" name="anio"></select></label>
             <label class="f f-sm">Kilometraje<input id="fKm" name="km" inputmode="numeric" placeholder="Ej. 85000"></label>
+          </div>
+          <datalist id="dlModelos"></datalist>
+          <div class="pick">
+            <p class="pick-lab">Tipo de auto <small id="bodyHint"></small></p>
+            <div class="bodies" id="bodies" role="radiogroup" aria-label="Tipo de auto"></div>
+          </div>
+          <div class="pick">
+            <p class="pick-lab">Color <small id="colorName"></small></p>
+            <div class="swatches" id="colors" role="radiogroup" aria-label="Color"></div>
           </div>
         </fieldset>
         <fieldset>
@@ -161,13 +170,24 @@
           <label class="f">¿Qué notas en tu auto?<textarea id="fNota" name="nota" rows="2" placeholder="Ruidos, fallas, testigos encendidos…"></textarea></label>
         </fieldset>
         <p class="err" id="err" role="alert"></p>
-        <button class="btn btn-red btn-lg btn-block" type="submit"><svg class="i"><use href="#i-chat"/></svg> Generar mensaje de WhatsApp</button>
+        <button class="btn btn-red btn-lg btn-block" type="submit"><svg class="i"><use href="#i-chat"/></svg> Generar mi cotización</button>
         <div class="result" id="result" hidden>
-          <p class="res-title">Tu mensaje está listo</p>
-          <pre id="msg"></pre>
+          <p class="res-title">Tu cotización está lista</p>
+          <div class="res-grid">
+            <a class="ficha" id="ficha" target="_blank" rel="noopener" title="Ver la imagen en grande">
+              <img id="fichaImg" alt="Imagen de tu cotización" hidden>
+              <span id="fichaState">Preparando la imagen…</span>
+            </a>
+            <pre id="msg"></pre>
+          </div>
+          <p class="res-tip" id="resTip">Al tocar <b>Enviar por WhatsApp</b> se descarga la imagen de tu cotización: en el chat, adjúntala con el clip 📎 junto al mensaje.</p>
           <div class="res-btns">
-            <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener">Abrir WhatsApp</a>
-            <button class="btn btn-dark" type="button" id="copyLink">Copiar link</button>
+            <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg> Enviar por WhatsApp</a>
+            <button class="btn btn-dark" type="button" id="shareImg" hidden>Compartir imagen</button>
+          </div>
+          <div class="res-links">
+            <button type="button" class="lnk" id="dlImg">Descargar imagen</button>
+            <button type="button" class="lnk" id="copyLink">Copiar link</button>
           </div>
         </div>
       </form>
@@ -278,6 +298,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
+<script src="js/ficha.js"></script>
 <script src="js/cotiza.js"></script>
 <script type="module" src="js/car3d.js"></script>
 </body>
