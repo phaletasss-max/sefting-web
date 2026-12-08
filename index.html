@@ -2,106 +2,281 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SEFTING · Taller automotriz en Huancayo — Simula tu servicio</title>
-<meta name="description" content="SEFTING E.I.R.L. — mantenimiento y reparación de vehículos, repuestos y estructuras metálicas en El Tambo, Huancayo. Simula tu servicio y cotiza por WhatsApp.">
-<meta name="theme-color" content="#070606">
-<meta property="og:title" content="SEFTING · Simula tu servicio">
-<meta property="og:description" content="Taller automotriz en El Tambo, Huancayo. Elige tu vehículo y el servicio, y cotiza por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEFTING · Taller automotriz en El Tambo, Huancayo</title>
+<meta name="description" content="SEFTING E.I.R.L.: mantenimiento y reparación de vehículos, venta de repuestos y estructuras metálicas en El Tambo, Huancayo. Cotiza en 3D y recibe tu cotización por WhatsApp.">
+<meta name="theme-color" content="#141518">
+<meta property="og:title" content="SEFTING · Taller automotriz en Huancayo">
+<meta property="og:description" content="Mantenimiento, frenos, suspensión, motor, sistema eléctrico y estructuras metálicas. Cotiza en línea por WhatsApp.">
+<meta property="og:image" content="img/hero.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
-<noscript><div style="padding:40px;font:16px/1.5 system-ui;color:#fff">
-  <h1>SEFTING E.I.R.L. — Taller automotriz en Huancayo</h1>
-  <p>Mantenimiento y reparación de vehículos · Venta de partes y accesorios · Estructuras metálicas.</p>
-  <p>Av. Ricardo Palma 139, El Tambo, Huancayo. Activa JavaScript para usar el simulador de servicios.</p>
-</div></noscript>
-<div id="app">
 
-  <!-- ================= ESCENA OSCURA ================= -->
-  <section id="dark">
-    <header class="hdr dark">
-      <div class="brand">SEFTING</div>
-      <nav class="tabs" data-tabs>
-        <span class="pill"></span>
-        <button class="tab" data-step="0">Vehículo</button>
-        <button class="tab" data-step="1">Servicio</button>
-        <button class="tab" data-step="2">Repuestos</button>
-        <button class="tab" data-step="3">Cotización</button>
-      </nav>
-      <div class="place">Huancayo · El Tambo</div>
-      <button class="next" id="next">Siguiente paso <svg viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4"/></svg></button>
-    </header>
+<!-- ===== barra superior ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <span><svg class="i"><use href="#i-pin"/></svg> Av. Ricardo Palma 139, El Tambo · Huancayo</span>
+    <span data-cfg="horario" hidden><svg class="i"><use href="#i-clock"/></svg> <b></b></span>
+    <span data-cfg="telefono" hidden><svg class="i"><use href="#i-phone"/></svg> <b></b></span>
+  </div>
+</div>
 
-    <div id="world">
-      <div id="layers"></div>
-      <div id="focus"></div>
+<!-- ===== cabecera ===== -->
+<header class="site-hdr" id="hdr">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="SEFTING, inicio">
+      <svg viewBox="0 0 48 48" class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="logo-txt"><b>SEFTING</b><small>Taller automotriz</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#cotiza">Cotiza en 3D</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#cotiza" class="btn btn-red hdr-cta">Cotizar ahora</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ===== portada ===== -->
+<section class="hero" id="inicio">
+  <img src="img/hero.jpg" alt="Auto en elevador dentro de un taller mecánico" class="hero-bg">
+  <div class="wrap hero-in">
+    <p class="kicker">Taller automotriz · El Tambo, Huancayo</p>
+    <h1>Mantenimiento y reparación de tu auto, con cotización al instante.</h1>
+    <p class="lead">Mantenimiento preventivo, frenos, suspensión, motor, sistema eléctrico y estructuras metálicas. Marca lo que necesitas y te respondemos por WhatsApp.</p>
+    <div class="hero-btns">
+      <a href="#cotiza" class="btn btn-red btn-lg">Cotiza en 3D</a>
+      <a href="#servicios" class="btn btn-ghost btn-lg">Ver servicios</a>
     </div>
-
-    <div id="intro">
-      <p class="kick">Taller automotriz · Huancayo</p>
-      <h1>Simula tu servicio.<br>Cotízalo en un mensaje.</h1>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap strip-in">
+      <div><svg class="i"><use href="#i-chat"/></svg><span><b>Cotización por WhatsApp</b>Con el mensaje listo</span></div>
+      <div><svg class="i"><use href="#i-gear"/></svg><span><b>Repuestos y accesorios</b>Venta de partes y piezas</span></div>
+      <div><svg class="i"><use href="#i-weld"/></svg><span><b>Estructuras metálicas</b>Soldadura y fabricación</span></div>
+      <div><svg class="i"><use href="#i-cal"/></svg><span><b>Desde 2017</b>En El Tambo, Huancayo</span></div>
     </div>
-    <div id="ticker"><div id="track"></div></div>
-    <div id="hint">Elige tu vehículo</div>
+  </div>
+</section>
 
-    <svg id="arrow" viewBox="0 0 28 28"><path d="M3 14h22M17 6l8 8-8 8"/></svg>
-
-    <div id="svcCards"></div>
-
-    <div id="interior">
-      <div id="frame"></div>
+<!-- ===== nosotros ===== -->
+<section class="sec" id="nosotros">
+  <div class="wrap two">
+    <div class="about-pic reveal">
+      <img src="img/nosotros.jpg" alt="Mecánico junto a una camioneta en el taller" loading="lazy">
+      <div class="badge"><b>2017</b><span>Inicio de<br>actividades</span></div>
     </div>
-    <div id="partCards"></div>
-  </section>
-
-  <!-- ================= PANEL CLARO (COTIZACIÓN) ================= -->
-  <section id="light">
-    <header class="hdr light">
-      <div class="brand">SEFTING</div>
-      <nav class="tabs" data-tabs>
-        <span class="pill"></span>
-        <button class="tab" data-step="0">Vehículo</button>
-        <button class="tab" data-step="1">Servicio</button>
-        <button class="tab" data-step="2">Repuestos</button>
-        <button class="tab" data-step="3">Cotización</button>
-      </nav>
-      <div class="place">Huancayo · El Tambo</div>
-      <a class="next solid" id="wa" target="_blank" rel="noopener">Cotizar por WhatsApp <svg viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a>
-    </header>
-
-    <div id="sumHead">
-      <p class="kick">Resumen</p>
-      <h2>Tu servicio, listo<br>para cotizar.</h2>
+    <div class="reveal">
+      <p class="kicker dark">Nosotros</p>
+      <h2>Somos SEFTING</h2>
+      <p class="txt">SEFTING E.I.R.L. es una empresa de El Tambo, Huancayo, que desde 2017 se dedica al mantenimiento y la reparación de vehículos, a la venta de partes y accesorios, y a la fabricación de estructuras metálicas.</p>
+      <ul class="checks">
+        <li><svg class="i"><use href="#i-wrench"/></svg><span><b>Mantenimiento y reparación</b>Preventivo, correctivo y diagnóstico de tu vehículo.</span></li>
+        <li><svg class="i"><use href="#i-gear"/></svg><span><b>Partes y accesorios</b>Te conseguimos el repuesto que tu auto necesita.</span></li>
+        <li><svg class="i"><use href="#i-weld"/></svg><span><b>Estructuras metálicas</b>Soldadura, refuerzos, parrillas y fabricación a medida.</span></li>
+      </ul>
+      <a href="#servicios" class="btn btn-dark">Conoce nuestros servicios</a>
     </div>
-    <div id="topbox"></div>
+  </div>
+</section>
 
-    <div id="specs">
-      <div class="spec"><label>Vehículo</label><div class="val"><span id="sVeh"></span><span class="fx" id="sVehIco"></span></div></div>
-      <div class="spec"><label>Servicio</label><div class="val"><span id="sSvc"></span><span class="fx dot" id="sSvcDot"></span></div></div>
-      <div class="spec wide"><label>Incluye</label><ul class="incl" id="sIncl"></ul></div>
-      <div class="spec"><label>Repuestos</label><div class="val"><span id="sPart"></span><span class="fx sw" id="sPartSw"></span></div></div>
-      <div class="spec"><label>Taller</label><div class="val small">Av. Ricardo Palma 139<br>El Tambo · Huancayo</div></div>
-      <a class="spec wide cta" id="wa2" target="_blank" rel="noopener">Cotizar por WhatsApp <svg viewBox="0 0 12 12"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a>
-      <div class="spec wide firm">
-        <div><b>SEFTING E.I.R.L.</b> · RUC 20602466516 · desde 2017</div>
-        <div class="lines">Mantenimiento y reparación de vehículos · Venta de partes y accesorios · Estructuras metálicas</div>
+<!-- ===== servicios ===== -->
+<section class="sec sec-grey" id="servicios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker dark">Servicios</p>
+      <h2>Lo que hacemos por tu vehículo</h2>
+      <p class="txt">Elige un servicio para cotizarlo directo en el cotizador 3D.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ===== repuestos ===== -->
+<section class="band">
+  <img src="img/repuestos.jpg" alt="" class="band-bg" loading="lazy">
+  <div class="wrap band-in reveal">
+    <div>
+      <p class="kicker">Repuestos</p>
+      <h2>¿Buscas un repuesto?</h2>
+      <p class="txt">Vendemos partes, piezas y accesorios para tu vehículo. Escríbenos la marca, el modelo y la pieza.</p>
+    </div>
+    <a class="btn btn-red btn-lg" data-wa="Hola SEFTING, quiero consultar por un repuesto." target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg> Consultar repuesto</a>
+  </div>
+</section>
+
+<!-- ===== cotiza en 3D ===== -->
+<section class="sec" id="cotiza">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker dark">Cotiza en 3D</p>
+      <h2>Arma tu cotización en un minuto</h2>
+      <p class="txt">Pon la placa de tu auto, toca sobre el modelo los servicios que necesitas y envíanos el pedido por WhatsApp.</p>
+    </div>
+    <div class="cot">
+      <div class="viewer" id="viewer">
+        <canvas id="car3d" aria-label="Modelo 3D de un auto. Arrastra para girarlo."></canvas>
+        <div class="hotspots" id="hotspots"></div>
+        <div class="viewer-hint"><svg class="i"><use href="#i-rotate"/></svg> Arrastra para girar · toca los puntos</div>
+        <div class="viewer-fallback" id="fallback" hidden>Tu navegador no puede mostrar el modelo 3D, pero puedes cotizar igual con el formulario.</div>
+      </div>
+      <form class="cot-form" id="cotForm" novalidate>
+        <fieldset>
+          <legend><i>1</i> Tu auto</legend>
+          <div class="row">
+            <label class="f f-plate">Placa *<input id="fPlaca" name="placa" maxlength="7" placeholder="ABC-123" autocomplete="off" required></label>
+            <label class="f">Marca<select id="fMarca" name="marca"></select></label>
+          </div>
+          <div class="row">
+            <label class="f">Modelo<input id="fModelo" name="modelo" placeholder="Ej. Yaris"></label>
+            <label class="f f-sm">Año<select id="fAnio" name="anio"></select></label>
+            <label class="f f-sm">Kilometraje<input id="fKm" name="km" inputmode="numeric" placeholder="Ej. 85000"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><i>2</i> Servicios <small id="svcCount"></small></legend>
+          <div class="chips" id="chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend><i>3</i> Detalles <small>(opcional)</small></legend>
+          <div class="row">
+            <label class="f">Tu nombre<input id="fNombre" name="nombre" autocomplete="name"></label>
+          </div>
+          <label class="f">¿Qué notas en tu auto?<textarea id="fNota" name="nota" rows="2" placeholder="Ruidos, fallas, testigos encendidos…"></textarea></label>
+        </fieldset>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-red btn-lg btn-block" type="submit"><svg class="i"><use href="#i-chat"/></svg> Generar mensaje de WhatsApp</button>
+        <div class="result" id="result" hidden>
+          <p class="res-title">Tu mensaje está listo</p>
+          <pre id="msg"></pre>
+          <div class="res-btns">
+            <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener">Abrir WhatsApp</a>
+            <button class="btn btn-dark" type="button" id="copyLink">Copiar link</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== cómo funciona ===== -->
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Cómo funciona</p>
+      <h2>De la cotización a la entrega</h2>
+    </div>
+    <ol class="steps reveal">
+      <li><b>01</b><h3>Cotiza en línea</h3><p>Pon tu placa y marca los servicios en el cotizador 3D.</p></li>
+      <li><b>02</b><h3>Te respondemos</h3><p>Recibimos tu mensaje por WhatsApp y te damos la cotización.</p></li>
+      <li><b>03</b><h3>Traes tu auto</h3><p>Coordinamos día y hora para atenderte en el taller.</p></li>
+      <li><b>04</b><h3>Lo recoges listo</h3><p>Te explicamos lo que se hizo y lo que conviene revisar después.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== ubicación ===== -->
+<section class="sec" id="ubicacion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker dark">Ubicación</p>
+      <h2>Encuéntranos en El Tambo</h2>
+    </div>
+    <div class="loc">
+      <div class="map reveal">
+        <iframe title="Mapa: Av. Ricardo Palma 139, El Tambo, Huancayo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Av.%20Ricardo%20Palma%20139%2C%20El%20Tambo%2C%20Huancayo%2C%20Jun%C3%ADn%2C%20Per%C3%BA&z=16&output=embed"></iframe>
+      </div>
+      <div class="loc-card reveal">
+        <img src="img/taller.jpg" alt="Interior de un taller mecánico" loading="lazy">
+        <div class="loc-info">
+          <h3>Nuestro taller</h3>
+          <p><svg class="i"><use href="#i-pin"/></svg> Av. Ricardo Palma 139, El Tambo, Huancayo, Junín</p>
+          <p data-cfg="horario" hidden><svg class="i"><use href="#i-clock"/></svg> <b></b></p>
+          <p data-cfg="telefono" hidden><svg class="i"><use href="#i-phone"/></svg> <b></b></p>
+          <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Av.%20Ricardo%20Palma%20139%2C%20El%20Tambo%2C%20Huancayo">Cómo llegar</a>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-</div>
-<script src="js/engine.js"></script>
-<script src="js/vehicles.js"></script>
-<script src="js/services.js"></script>
-<script src="js/app.js"></script>
-<script src="js/flow.js"></script>
-<script src="js/input.js"></script>
+<!-- ===== contacto ===== -->
+<section class="cta" id="contacto">
+  <div class="wrap cta-in reveal">
+    <div>
+      <h2>¿Listo para cotizar?</h2>
+      <p>Escríbenos por WhatsApp o arma tu pedido en el cotizador 3D.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn btn-wa btn-lg" data-wa="Hola SEFTING, quiero hacer una consulta." target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg> Escribir por WhatsApp</a>
+      <a href="#cotiza" class="btn btn-ghost btn-lg">Cotiza en 3D</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== pie ===== -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a href="#inicio" class="logo logo-light"><svg viewBox="0 0 48 48" class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-txt"><b>SEFTING</b><small>Taller automotriz</small></span></a>
+      <p>Mantenimiento y reparación de vehículos, venta de partes y accesorios, y estructuras metálicas en El Tambo, Huancayo.</p>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul id="footSvc"></ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li>Av. Ricardo Palma 139, El Tambo, Huancayo</li>
+        <li data-cfg="telefono" hidden><b></b></li>
+        <li data-cfg="email" hidden><b></b></li>
+        <li data-cfg="horario" hidden><b></b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot"><div class="wrap">© <span id="year">2026</span> SEFTING E.I.R.L. · RUC 20602466516</div></div>
+</footer>
+
+<a class="wa-float" data-wa="Hola SEFTING, quiero hacer una consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a>
+
+<!-- ===== íconos ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-mark" viewBox="0 0 48 48"><path d="M24 2l19 11v22L24 46 5 35V13z" fill="#d7261e"/><path d="M24 9l13 7.5v15L24 39l-13-7.5v-15z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M31 17.5c-1.6-1.7-4-2.5-6.6-2.5-4.2 0-7 2.1-7 5.2 0 6.4 12.7 3.9 12.7 8.6 0 1.8-1.9 3.2-5.1 3.2-2.7 0-5.1-1-6.9-2.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.6 6.4 6 6.6l1-1.6-1.8-.9-.9.9a4 4 0 0 1-2.4-2.4l.9-.9-.9-1.8z" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-weld" viewBox="0 0 24 24"><path d="M3 20h18M5 20l4-9h6l4 9M9 11l3 9 3-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3v3M8.5 4.5l1.5 2M15.5 4.5l-1.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 0 5.6 5.6L12 20.2a2.4 2.4 0 0 1-3.4-3.4L16.7 8.7a4.5 4.5 0 0 1-2.2-2.2zM15 3.5a4.5 4.5 0 0 1 5.5 5.5l-3-1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/cotiza.js"></script>
+<script type="module" src="js/car3d.js"></script>
 </body>
 </html>
